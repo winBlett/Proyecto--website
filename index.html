@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrderUK</title>
+
+  <!-- CSS compilado (Tailwind ) -->
+  <link rel="stylesheet" href="styles/style.css" />
+
+  <!-- Estilos extra  -->
+  <style>
+    :root{
+      --navy:#0f172a;
+      --navy2:#1f2937;
+      --orange:#ff7a00;
+      --bg:#f3f4f6;
+      --card:#ffffff;
+      --muted:#6b7280;
+    }
+    body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;}
+    .container{max-width:1200px;margin:0 auto;padding:0 18px;}
+    /* NAV */
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;}
+    .logo{font-weight:800;font-size:34px;color:#0b1220;letter-spacing:-.5px}
+    .logo span{display:inline-block;background:var(--orange);color:#111827;border-radius:6px;padding:2px 6px;margin-left:4px;font-size:14px;vertical-align:middle}
+    .menu{display:flex;gap:26px;align-items:center}
+    .menu a{color:#111827;text-decoration:none;font-size:13px}
+    .pill{border:0;border-radius:999px;padding:10px 18px;font-size:12px;cursor:pointer}
+    .pill.orange{background:var(--orange);color:#fff}
+    .pill.dark{background:var(--navy);color:#fff}
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:0;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,var(--navy),var(--navy2));box-shadow:0 10px 30px rgba(0,0,0,.12);}
+    .heroL{padding:46px 46px;color:#fff;position:relative}
+    .heroL .small{opacity:.85;font-size:12px;margin:0 0 10px}
+    .heroL h1{margin:0 0 14px;font-size:44px;letter-spacing:-.7px}
+    .badges{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 18px}
+    .badge{display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.3);padding:10px 14px;border-radius:999px;font-size:12px;background:rgba(255,255,255,.06)}
+    .openBtn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;border-radius:8px;padding:10px 18px;font-size:12px;font-weight:700}
+    .heroR{background:#ffb400;display:flex;justify-content:center;align-items:center;position:relative}
+    .heroR img{width:340px;max-width:90%;height:auto;object-fit:contain}
+    /* rating box */
+    .ratingBox{position:absolute;left:-44px;bottom:32px;background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 10px 24px rgba(0,0,0,.20);min-width:86px}
+    .ratingBox .num{font-size:28px;font-weight:800;margin:0;line-height:1}
+    .stars{color:#f59e0b;font-size:12px;margin-top:6px}
+    .reviews{font-size:10px;color:var(--muted);margin-top:2px}
+    /* TITLE + SEARCH */
+    .barRow{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+    .barRow h2{margin:0;font-size:18px}
+    .search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:10px 14px;min-width:280px}
+    .search input{border:0;outline:0;width:100%;font-size:12px}
+    /* categories */
+    .cats{background:var(--orange);border-radius:10px;padding:10px;display:flex;gap:10px;overflow:auto}
+    .cat{border:0;background:transparent;color:#fff;font-size:12px;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+    .cat.active{background:var(--navy)}
+    /* Offers cards */
+    .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0 26px}
+    .offerCard{position:relative;border-radius:14px;overflow:hidden;height:150px;background:#111827;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+    .offerCard img{width:100%;height:100%;object-fit:cover;display:block}
+    .offerTag{position:absolute;top:12px;right:12px;background:#111827;color:#fff;border-radius:10px;padding:6px 10px;font-size:11px}
+    .offerText{position:absolute;left:16px;bottom:14px;color:#fff}
+    .offerText small{display:block;color:#ffb400;font-size:11px;margin-bottom:4px}
+    .offerText b{font-size:18px}
+    /* Burgers grid 6 */
+    .sectionTitle{margin:0 0 16px;font-size:22px}
+    .burgers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .bCard{background:#fff;border-radius:14px;padding:16px 16px;box-shadow:0 10px 26px rgba(0,0,0,.10);display:flex;justify-content:space-between;gap:14px;align-items:center}
+    .bInfo h4{margin:0 0 6px;font-size:13px}
+    .bInfo p{margin:0 0 10px;font-size:11px;color:var(--muted);max-width:220px}
+    .bInfo b{font-size:12px}
+    .bImg{position:relative;min-width:120px}
+    .bImg img{width:118px;height:84px;object-fit:cover;border-radius:10px;background:#f3f4f6}
+    .plus{position:absolute;right:-8px;bottom:-8px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+    /* Info section (3 cols) */
+    .infoSection{margin:28px 0 18px;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr 1fr;box-shadow:0 10px 26px rgba(0,0,0,.10)}
+    .infoBox{background:#fff;padding:28px 30px;font-size:12px;line-height:1.8}
+    .infoBox h3{margin:0 0 14px;font-size:16px}
+    .infoBox.dark{background:var(--navy);color:#fff}
+    .infoBox p{margin:6px 0}
+    /* Map area */
+    .mapWrap{position:relative;margin:18px 0 0;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.10)}
+    .mapWrap img{width:100%;height:320px;object-fit:cover;display:block}
+    .mapCard{position:absolute;left:18px;top:18px;background:var(--navy);color:#fff;border-radius:14px;padding:18px 18px;max-width:260px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+    .mapCard h4{margin:0 0 8px}
+    .mapCard small{color:#ffb400}
+    .mapCard .line{font-size:11px;opacity:.9;margin:6px 0}
+    /* Reviews */
+    .reviewsBlock{margin:26px 0 0;background:#d9d9d9;border-radius:0;padding:26px 0}
+    .reviewsInner{max-width:1200px;margin:0 auto;padding:0 18px}
+    .reviewsTitle{margin:0 0 14px;font-size:22px}
+    .reviewCards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .rCard{background:#fff;border-radius:12px;padding:14px 14px}
+    .rTop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .avatar{width:34px;height:34px;border-radius:50%;object-fit:cover}
+    .rName{font-size:12px;font-weight:800;margin:0}
+    .rMeta{font-size:10px;color:var(--muted)}
+    .rText{font-size:10.5px;color:#374151;margin:0;line-height:1.6}
+    /* Big rating center */
+    .centerRating{display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:14px}
+    .centerRating .big{font-size:40px;font-weight:900;line-height:1;margin:0}
+    /* Similar restaurants */
+    .similar{padding:22px 0 0}
+    .simBox{border:2px solid #2a8cff;border-radius:8px;padding:14px;background:#fff}
+    .simTitle{margin:0 0 12px;font-size:14px;font-weight:800}
+    .logos{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+    .logoCard{border-radius:8px;overflow:hidden;background:#ff7a00}
+    .logoCard img{width:100%;height:72px;object-fit:contain;background:#fff;display:block}
+    .logoLbl{background:#ff7a00;color:#fff;font-size:10px;text-align:center;padding:8px 6px}
+    /* Footer */
+    .footer{margin:30px 0 0;background:#efefef;padding:32px 0}
+    .footerIn{max-width:1200px;margin:0 auto;padding:0 18px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:18px;align-items:flex-start}
+    .footBrand{font-size:36px;font-weight:900;margin:0}
+    .footBrand span{display:inline-block;background:#d1d5db;color:#111827;border-radius:6px;padding:2px 6px;font-size:14px}
+    .apps{display:flex;gap:10px;margin-top:10px}
+    .appBtn{background:#111827;color:#fff;border-radius:8px;padding:8px 10px;font-size:11px}
+    .footCol h5{margin:10px 0;font-size:12px}
+    .footCol a{display:block;color:#111827;text-decoration:none;font-size:11px;margin:8px 0}
+    .sub{display:flex;gap:10px;align-items:center;margin-top:10px}
+    .sub input{border:0;outline:0;border-radius:999px;padding:10px 14px;width:220px}
+    .sub button{border:0;border-radius:999px;padding:10px 18px;background:var(--orange);color:#fff;font-size:12px;font-weight:800}
+    .bottomBar{background:var(--navy);color:#fff;font-size:11px;padding:14px 0;margin-top:18px}
+    .bottomIn{max-width:1200px;margin:0 auto;padding:0 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .bottomIn a{color:#fff;text-decoration:none;opacity:.85}
+    /* Responsive */
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .heroR{min-height:260px}
+      .ratingBox{left:18px;bottom:18px}
+      .offers,.burgers,.reviewCards{grid-template-columns:1fr}
+      .infoSection{grid-template-columns:1fr}
+      .logos{grid-template-columns:repeat(3,1fr)}
+      .footerIn{grid-template-columns:1fr}
+      .search{min-width:200px}
+      .mapWrap img{height:260px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- NAV -->
+    <div class="nav">
+      <div class="logo">Order<span>UK</span></div>
+
+      <div class="menu">
+        <a href="#">Home</a>
+        <a href="#">Special Offers</a>
+        <button class="pill orange">Restaurants</button>
+        <a href="#">Track Order</a>
+        <button class="pill dark">Login/signup</button>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="heroL">
+        <p class="small">I'm lovin' it!</p>
+        <h1>McDonald's East London</h1>
+
+        <div class="badges">
+          <div class="badge">Minimum Order: 12 GBP</div>
+          <div class="badge">Delivery in 20–25 Minutes</div>
+        </div>
+
+        <div class="openBtn">🕒 Open until 3:00 AM</div>
+      </div>
+
+      <div class="heroR">
+        <!-- rating -->
+        <div class="ratingBox">
+          <p class="num">3.4</p>
+          <div class="stars">★★★★★</div>
+          <div class="reviews">1,360 reviews</div>
+        </div>
+
+        <img src="asserts/imagenes/hamburguesa_combo_principal.png" alt="Combo principal">
+      </div>
+    </div>
+
+    <!-- TITLE + SEARCH -->
+    <div class="barRow">
+      <h2>All Offers from McDonald's East London</h2>
+
+      <div class="search">
+        🔍 <input type="text" placeholder="Search from menu..." />
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="cats">
+      <button class="cat active">Offers</button>
+      <button class="cat">Burgers</button>
+      <button class="cat">Fries</button>
+      <button class="cat">Snacks</button>
+      <button class="cat">Salads</button>
+      <button class="cat">Cold drinks</button>
+      <button class="cat">Happy Meal®</button>
+      <button class="cat">Desserts</button>
+      <button class="cat">Hot drinks</button>
+      <button class="cat">Sauces</button>
+      <button class="cat">Orbit®</button>
+    </div>
+
+    <!-- OFFERS (3 imágenes) -->
+    <div class="offers">
+      <div class="offerCard">
+        <img src="asserts/imagenes/cliente_1.jpg" alt="Offer 1">
+        <div class="offerTag">-20%</div>
+        <div class="offerText">
+          <small>McDonald's East London</small>
+          <b>First Order Discount</b>
+        </div>
+      </div>
+
+      <div class="offerCard">
+        <img src="asserts/imagenes/cliente_2.webp" alt="Offer 2">
+        <div class="offerTag">-20%</div>
+        <div class="offerText">
+          <small>McDonald's East London</small>
+          <b>Vegan Discount</b>
+        </div>
+      </div>
+
+      <div class="offerCard">
+        <img src="asserts/imagenes/cliente_3.jpg" alt="Offer 3">
+        <div class="offerTag">-100%</div>
+        <div class="offerText">
+          <small>McDonald's East London</small>
+          <b>Free Ice Cream Offer</b>
+        </div>
+      </div>
+    </div>
+
+    <!-- BURGERS -->
+    <h2 class="sectionTitle">Burgers</h2>
+
+    <!-- 6 cards -->
+    <div class="burgers">
+
+      <div class="bCard">
+        <div class="bInfo">
+          <h4>Royal Cheese Burger with extra Fries</h4>
+          <p>1 McChicken™, 1 Big Mac™, 1 Royal Cheeseburger, 3 medium fries</p>
+          <b>GBP 23.10</b>
+        </div>
+        <div class="bImg">
+          <img src="asserts/imagenes/combo_hamburguesa.png" alt="Burger 1">
+          <div class="plus">+</div>
+        </div>
+      </div>
+
+      <div class="bCard">
+        <div class="bInfo">
+          <h4>The classics for 3</h4>
+          <p>1 McChicken™, 1 Big Mac™, 1 Royal Cheeseburger, 3 cold drinks</p>
+          <b>GBP 23.10</b>
+        </div>
+        <div class="bImg">
+          <img src="asserts/imagenes/combo_hamburguesa.png" alt="Burger 2">
+          <div class="plus">+</div>
+        </div>
+      </div>
+
+      <div class="bCard">
+        <div class="bInfo">
+          <h4>The classics for 3</h4>
+          <p>1 McChicken™, 1 Big Mac™, 1 Royal Cheeseburger, 3 cold drinks</p>
+          <b>GBP 23.10</b>
+        </div>
+        <div class="bImg">
+          <img src="asserts/imagenes/combo_hamburguesa.png" alt="Burger 3">
+          <div class="plus">+</div>
+        </div>
+      </div>
+
+      <div class="bCard">
+        <div class="bInfo">
+          <h4>The classics for 3</h4>
+          <p>1 McChicken™, 1 Big Mac™, 1 Royal Cheeseburger, 3 medium fries</p>
+          <b>GBP 23.10</b>
+        </div>
+        <div class="bImg">
+          <img src="asserts/imagenes/combo_hamburguesa.png" alt="Burger 4">
+          <div class="plus">+</div>
+        </div>
+      </div>
+
+      <div class="bCard">
+        <div class="bInfo">
+          <h4>The classics for 3</h4>
+          <p>1 McChicken™, 1 Big Mac™, 1 Royal Cheeseburger, 3 medium fries</p>
+          <b>GBP 23.10</b>
+        </div>
+        <div class="bImg">
+          <img src="asserts/imagenes/combo_hamburguesa.png" alt="Burger 5">
+          <div class="plus">+</div>
+        </div>
+      </div>
+
+      <div class="bCard">
+        <div class="bInfo">
+          <h4>The classics for 3</h4>
+          <p>1 McChicken™, 1 Big Mac™, 1 Royal Cheeseburger, 3 cold drinks</p>
+          <b>GBP 23.10</b>
+        </div>
+        <div class="bImg">
+          <img src="asserts/imagenes/combo_hamburguesa.png" alt="Burger 6">
+          <div class="plus">+</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DELIVERY / CONTACT / OPERATIONAL -->
+    <div class="infoSection">
+
+      <div class="infoBox">
+        <h3 style="display:flex;align-items:center;gap:10px;">
+  <img src="asserts/imagenes/logo_delivery_information.jpg"
+       alt="Delivery"
+       style="width:22px;height:22px;object-fit:contain;">
+  <strong>Delivery information</strong>
+</h3>
+        <p><strong>Monday:</strong> 12:00 AM – 3:00 AM, 8:00 AM – 3:00 AM</p>
+        <p><strong>Tuesday:</strong> 8:00 AM – 3:00 AM</p>
+        <p><strong>Wednesday:</strong> 8:00 AM – 3:00 AM</p>
+        <p><strong>Thursday:</strong> 8:00 AM – 3:00 AM</p>
+        <p><strong>Friday:</strong> 8:00 AM – 3:00 AM</p>
+        <p><strong>Saturday:</strong> 8:00 AM – 3:00 AM</p>
+        <p><strong>Sunday:</strong> 8:00 AM – 12:00 AM</p>
+        <p style="margin-top:12px;"><strong>Estimated time until delivery:</strong> 20 min</p>
+      </div>
+
+      <div class="infoBox">
+        <h3 style="display:flex;align-items:center;gap:10px;">
+  <img src="asserts/imagenes/logo_contact_information.png"
+       alt="Contact"
+       style="width:22px;height:22px;object-fit:contain;">
+  <strong>Contact information</strong>
+</h3>
+        <p>
+          If you have allergies or other dietary restrictions,
+          please contact the restaurant. The restaurant will provide
+          food-specific information upon request.
+        </p>
+        <p style="margin-top:12px;"><strong>Phone number</strong><br>+934443-43</p>
+        <p style="margin-top:12px;"><strong>Website</strong><br>http://mcdonalds.uk/</p>
+      </div>
+
+      <div class="infoBox dark">
+        <h3>🕒 <strong>Operational Times</strong></h3>
+        <p><strong>Monday:</strong> 8:00 AM – 3:00 AM</p>
+        <p><strong>Tuesday:</strong> 8:00 AM – 3:00 AM</p>
+        <p><strong>Wednesday:</strong> 8:00 AM – 3:00 AM</p>
+        <p><strong>Thursday:</strong> 8:00 AM – 3:00 AM</p>
+        <p><strong>Friday:</strong> 8:00 AM – 3:00 AM</p>
+        <p><strong>Saturday:</strong> 8:00 AM – 3:00 AM</p>
+        <p><strong>Sunday:</strong> 8:00 AM – 3:00 AM</p>
+      </div>
+
+    </div>
+
+    <!-- MAP  -->
+    <div class="mapWrap">
+      <img src="asserts/imagenes/mapa_restaurante.png" alt="Mapa">
+
+      <div class="mapCard">
+        <h4>McDonald's</h4>
+        <small>South London</small>
+        <div class="line">Tooley St, London Bridge, London SE1 2TF, United Kingdom</div>
+        <div class="line"><strong>Phone number</strong><br>+934443-43</div>
+        <div class="line"><strong>Website</strong><br>http://mcdonalds.uk/</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- REVIEWS AREA  -->
+  <section class="reviewsBlock">
+    <div class="reviewsInner">
+
+      <h3 class="reviewsTitle">Customer Reviews</h3>
+
+      <div class="reviewCards">
+
+        <div class="rCard">
+          <div class="rTop">
+            <img class="avatar" src="asserts/imagenes/cliente_1.jpg" alt="">
+            <div>
+              <p class="rName">St Glx</p>
+              <div class="rMeta">South London • 24th September, 2023</div>
+            </div>
+            <div style="margin-left:auto;color:#f59e0b;font-size:12px">★★★★★</div>
+          </div>
+          <p class="rText">
+            The positive aspect was undoubtedly the efficiency of the service.
+            The queue moved quickly, the staff was friendly, and the food was up to the usual standard.
+          </p>
+        </div>
+
+        <div class="rCard">
+          <div class="rTop">
+            <img class="avatar" src="asserts/imagenes/cliente_2.webp" alt="">
+            <div>
+              <p class="rName">St Glx</p>
+              <div class="rMeta">South London • 24th September, 2023</div>
+            </div>
+            <div style="margin-left:auto;color:#f59e0b;font-size:12px">★★★★★</div>
+          </div>
+          <p class="rText">
+            The positive aspect was undoubtedly the efficiency of the service.
+            The queue moved quickly, the staff was friendly, and the food was up to the usual standard.
+          </p>
+        </div>
+
+        <div class="rCard">
+          <div class="rTop">
+            <img class="avatar" src="asserts/imagenes/cliente_3.jpg" alt="">
+            <div>
+              <p class="rName">St Glx</p>
+              <div class="rMeta">South London • 24th September, 2023</div>
+            </div>
+            <div style="margin-left:auto;color:#f59e0b;font-size:12px">★★★★★</div>
+          </div>
+          <p class="rText">
+            The positive aspect was undoubtedly the efficiency of the service.
+            The queue moved quickly, the staff was friendly, and the food was up to the usual standard.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="centerRating">
+        <p class="big">3.4</p>
+        <div class="stars">★★★★★</div>
+        <div class="reviews">1,360 reviews</div>
+      </div>
+
+      <!-- Similar Restaurants -->
+      <div class="similar">
+        <div class="simBox">
+          <div class="simTitle">Similar Restaurants</div>
+
+          <div class="logos">
+            <div class="logoCard">
+              <img src="asserts/imagenes/logo_mcdonalds.png" alt="McDonald's">
+              <div class="logoLbl">McDonald's London</div>
+            </div>
+
+            <div class="logoCard">
+              <img src="asserts/imagenes/logo_papajohns.png" alt="Papa Johns">
+              <div class="logoLbl">Papa Johns</div>
+            </div>
+
+            <div class="logoCard">
+              <img src="asserts/imagenes/logo_kfc.png" alt="KFC">
+              <div class="logoLbl">KFC West London</div>
+            </div>
+
+            <div class="logoCard">
+              <img src="asserts/imagenes/logo_texas_chicken.jpg" alt="Texas Chicken">
+              <div class="logoLbl">Texas Chicken</div>
+            </div>
+
+            <div class="logoCard">
+              <img src="asserts/imagenes/logo_burger_king.png" alt="Burger King">
+              <div class="logoLbl">Burger King</div>
+            </div>
+
+            <div class="logoCard">
+              <img src="asserts/imagenes/logo_shawarma.avif" alt="Shawarma">
+              <div class="logoLbl">Shawarma</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footerIn">
+
+      <div class="footCol">
+        <p class="footBrand">Order<span>UK</span></p>
+<div class="apps">
+
+  <img src="asserts/imagenes/logo_app_store.png"
+       alt="Download on the App Store"
+       style="width:150px; height:auto; object-fit:contain;">
+
+  <img src="asserts/imagenes/logo_google_play.png"
+       alt="Get it on Google Play"
+       style="width:150px; height:auto; object-fit:contain;">
+
+</div>
+        <p style="font-size:11px;color:#6b7280;margin-top:12px;">
+          Company #490039-445, Registered with House of companies.
+        </p>
+      </div>
+
+      <div class="footCol">
+        <h5>Get Exclusive Deals in your inbox</h5>
+        <div class="sub">
+          <input type="email" placeholder="youremail@gmail.com">
+          <button>Subscribe</button>
+        </div>
+        <p style="font-size:10px;color:#6b7280;margin-top:8px;">we won't spam, read our email policy</p>
+      </div>
+
+      <div class="footCol">
+        <h5>Legal Pages</h5>
+        <a href="#">Terms and conditions</a>
+        <a href="#">Privacy</a>
+        <a href="#">Cookies</a>
+        <a href="#">Modern Slavery Statement</a>
+      </div>
+
+      <div class="footCol">
+        <h5>Important Links</h5>
+        <a href="#">Get help</a>
+        <a href="#">Add your restaurant</a>
+        <a href="#">Sign up to deliver</a>
+        <a href="#">Create a business account</a>
+      </div>
+
+    </div>
+
+    <div class="bottomBar">
+      <div class="bottomIn">
+        <span>Order.uk Copyright 2026. All Rights Reserved.</span>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+          <a href="#">Pricing</a>
+          <a href="#">Do not sell or share my personal information</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "food-delivery-project",
+  "version": "1.0.0",
+  "description": "Proyecto Food Delivery",
+  "scripts": {
+    "dev": "tailwindcss -i input.css -o styles/style.css --watch"
+  }
+}
